@@ -44,7 +44,7 @@ function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
       title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      className="flex shrink-0 items-center gap-1.5 rounded-full border border-black/10 bg-black/5 px-2.5 py-1 text-xs font-medium text-neutral-800 transition-colors hover:bg-black/10 dark:border-white/15 dark:bg-white/10 dark:text-neutral-200 dark:hover:bg-white/15"
+      className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-black/65 px-2.5 py-1 text-xs font-medium text-neutral-100 transition-colors hover:bg-black/80"
     >
       <span aria-hidden="true" className="text-xs">
         {theme === 'dark' ? '☀' : '🌙'}
@@ -61,14 +61,14 @@ function Title() {
     <div>
       <div className="flex items-center gap-2">
         <span
-          className="flex h-2.5 w-2.5 rounded-full bg-neutral-900 shadow-[0_0_8px_rgba(0,0,0,0.4)] dark:bg-white dark:shadow-[0_0_8px_rgba(255,255,255,0.8)]"
+          className="flex h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"
           aria-hidden="true"
         />
-        <h1 className="text-base font-bold tracking-tight text-neutral-900 dark:text-white">
+        <h1 className="text-base font-bold tracking-tight text-white">
           Weather-Aware Truck Routing
         </h1>
       </div>
-      <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400 max-lg:hidden">
+      <p className="mt-1 text-xs text-neutral-300 max-lg:hidden">
         Compare routes by forecast weather at each checkpoint’s ETA.
       </p>
     </div>
@@ -152,7 +152,7 @@ function Shell() {
               <ThemeToggle />
             </div>
             {plan?.assumptions.scenario && (
-              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-500/20 dark:bg-amber-500/20 dark:text-amber-300 dark:ring-amber-400/30">
+              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 ring-1 ring-amber-400/30">
                 <span aria-hidden="true">⚠</span> Simulated weather ·{' '}
                 {SCENARIO_LABEL[plan.assumptions.scenario]}
               </div>
@@ -194,7 +194,7 @@ function Shell() {
           <div className="min-w-0 flex-1">
             <Title />
             {plan?.assumptions.scenario && (
-              <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-400">
+              <span className="text-[11px] font-semibold text-amber-300">
                 ⚠ Simulated weather · {SCENARIO_LABEL[plan.assumptions.scenario]}
               </span>
             )}
@@ -202,7 +202,7 @@ function Shell() {
           <ThemeToggle />
           <button
             type="button"
-            className="shrink-0 rounded-lg bg-black px-3 py-1.5 text-xs font-semibold text-white shadow-md hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200"
+            className="shrink-0 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-neutral-950 shadow-md hover:bg-neutral-200"
             aria-expanded={formOpen}
             aria-controls="trip-form"
             onClick={() => setFormOpen((o) => !o)}
@@ -210,11 +210,7 @@ function Shell() {
             {formOpen ? 'Hide trip' : 'Edit trip'}
           </button>
         </div>
-        <div
-          id="trip-form"
-          hidden={!formOpen}
-          className="mt-3 border-t border-black/10 pt-3 dark:border-white/10"
-        >
+        <div id="trip-form" hidden={!formOpen} className="mt-3 border-t border-white/10 pt-3">
           {form}
         </div>
       </header>

@@ -15,18 +15,14 @@ const Row = memo(function Row({ cp, hovered }: { cp: Checkpoint; hovered: boolea
   return (
     <tr
       style={{ height: ROW_H }}
-      className={`border-b border-black/[0.04] transition-colors dark:border-white/5 ${
-        hovered
-          ? 'bg-black/[0.06] font-medium text-neutral-900 dark:bg-white/15 dark:text-white'
-          : 'text-neutral-800 hover:bg-black/[0.03] dark:text-neutral-300 dark:hover:bg-white/[0.04]'
-      } ${cp.low_confidence ? 'text-neutral-500 dark:text-neutral-400' : ''}`}
+      className={`border-b border-white/5 transition-colors ${
+        hovered ? 'bg-white/15 font-medium text-white' : 'text-neutral-300 hover:bg-white/[0.06]'
+      } ${cp.low_confidence ? 'text-neutral-400' : ''}`}
       onMouseEnter={() => hover(cp.index)}
       onMouseLeave={() => hover(null)}
     >
-      <td className="px-2 text-right font-mono text-neutral-900 dark:text-neutral-200">
-        {cp.mile.toFixed(0)}
-      </td>
-      <td className="whitespace-nowrap px-2 text-neutral-900 dark:text-neutral-200">
+      <td className="px-2 text-right font-mono text-neutral-200">{cp.mile.toFixed(0)}</td>
+      <td className="whitespace-nowrap px-2 text-neutral-200">
         {formatTime(cp.eta)}
         {cp.low_confidence && (
           <span
@@ -38,13 +34,13 @@ const Row = memo(function Row({ cp, hovered }: { cp: Checkpoint; hovered: boolea
           </span>
         )}
       </td>
-      <td className="whitespace-nowrap px-2 text-right text-neutral-700 dark:text-neutral-300">
+      <td className="whitespace-nowrap px-2 text-right text-neutral-300">
         {formatMph(w.wind_mph)} / {formatMph(w.gust_mph)}
       </td>
-      <td className="whitespace-nowrap px-2 text-right text-neutral-700 dark:text-neutral-300">
+      <td className="whitespace-nowrap px-2 text-right text-neutral-300">
         {formatRate(w.rain_in_hr)}
       </td>
-      <td className="whitespace-nowrap px-2 text-right text-neutral-700 dark:text-neutral-300">
+      <td className="whitespace-nowrap px-2 text-right text-neutral-300">
         {formatRate(w.snow_in_hr)}
       </td>
       <td className="whitespace-nowrap px-2">
@@ -57,7 +53,7 @@ const Row = memo(function Row({ cp, hovered }: { cp: Checkpoint; hovered: boolea
         )}
         {cp.load_adjusted && (
           <span
-            className="ml-1 rounded bg-neutral-800 px-1 text-[10px] font-bold text-white dark:bg-neutral-200 dark:text-black"
+            className="ml-1 rounded bg-neutral-200 px-1 text-[10px] font-bold text-black"
             title="Load rule raised the wind level"
           >
             LOAD
@@ -87,7 +83,7 @@ export function CheckpointTable({ route }: { route: Route }) {
         <caption className="sr-only">
           Checkpoints for route {route.id}: weather at each ETA and risk level
         </caption>
-        <thead className="glass-header sticky top-0 z-10 text-left text-[11px] uppercase tracking-wide text-neutral-600 dark:text-neutral-300">
+        <thead className="sticky top-0 z-10 border-b border-white/10 bg-black/45 text-left text-[11px] uppercase tracking-wide text-neutral-300 backdrop-blur-md">
           <tr style={{ height: ROW_H }}>
             <th scope="col" className="whitespace-nowrap px-2 text-right">
               Mile

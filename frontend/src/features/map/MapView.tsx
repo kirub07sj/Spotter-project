@@ -153,20 +153,19 @@ export function MapView({ plan, selectedId }: Props) {
   const getTooltip = useCallback(
     ({ object, layer }: PickingInfo) => {
       if (!object || !layer) return null;
-      const tooltipStyle = theme === 'dark' ? TOOLTIP_STYLE_DARK : TOOLTIP_STYLE_LIGHT;
       if (layer.id === 'checkpoints') {
-        return { html: checkpointTooltip(object as Checkpoint, selected), style: tooltipStyle };
+        return { html: checkpointTooltip(object as Checkpoint, selected), style: TOOLTIP_STYLE };
       }
       if (layer.id === 'routes-unselected') {
         const r = object as MapRoute;
         return {
           text: `Route ${r.id} · ${r.label}\nClick to select`,
-          style: { ...tooltipStyle, whiteSpace: 'pre-line' },
+          style: { ...TOOLTIP_STYLE, whiteSpace: 'pre-line' },
         };
       }
       return null;
     },
-    [selected, theme],
+    [selected],
   );
 
   const onHover = useCallback(
@@ -216,7 +215,7 @@ export function MapView({ plan, selectedId }: Props) {
         />
       </MapGL>
       {basemapFailed && (
-        <p className="pointer-events-none absolute left-4 top-4 z-30 rounded-xl border border-black/10 bg-white/90 px-3 py-1.5 text-xs text-neutral-800 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-black/90 dark:text-neutral-200">
+        <p className="glass-pill pointer-events-none absolute left-4 top-4 z-30 rounded-xl px-3 py-1.5 text-xs text-neutral-100">
           Basemap unavailable · routes and weather still shown
         </p>
       )}
@@ -227,24 +226,14 @@ export function MapView({ plan, selectedId }: Props) {
 
 const WORLD_BOUNDS: [number, number, number, number] = [-180, -85, 180, 85];
 
-const TOOLTIP_STYLE_DARK = {
-  backgroundColor: 'rgba(0, 0, 0, 0.90)',
+const TOOLTIP_STYLE = {
+  backgroundColor: 'rgba(0, 0, 0, 0.72)',
   color: '#f8fafc',
   border: '1px solid rgba(255, 255, 255, 0.15)',
-  backdropFilter: 'blur(12px)',
+  backdropFilter: 'blur(24px)',
+  WebkitBackdropFilter: 'blur(24px)',
   borderRadius: '12px',
-  boxShadow: '0 8px 32px rgba(0, 0, 0, 0.6)',
-  padding: '8px 12px',
-  fontSize: '12px',
-} as const;
-
-const TOOLTIP_STYLE_LIGHT = {
-  backgroundColor: 'rgba(255, 255, 255, 0.95)',
-  color: '#0f172a',
-  border: '1px solid rgba(0, 0, 0, 0.1)',
-  backdropFilter: 'blur(12px)',
-  borderRadius: '12px',
-  boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+  boxShadow: '0 8px 32px rgba(0, 0, 0, 0.45)',
   padding: '8px 12px',
   fontSize: '12px',
 } as const;

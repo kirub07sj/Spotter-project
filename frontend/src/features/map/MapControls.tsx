@@ -28,10 +28,8 @@ export function MapControls() {
           onClick={toggleLegend}
           aria-expanded={legendOpen}
           aria-label="Toggle map legend and layers"
-          className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold backdrop-blur-2xl transition-all shadow-md ${
-            legendOpen
-              ? 'border-neutral-900 bg-neutral-900 text-white shadow-black/20 dark:border-white dark:bg-white dark:text-neutral-950'
-              : 'border-black/10 bg-white/70 text-neutral-700 hover:bg-white/90 hover:text-black dark:border-white/15 dark:bg-black/65 dark:text-neutral-300 dark:hover:bg-black/85 dark:hover:text-white'
+          className={`glass-pill flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all hover:bg-black/75 ${
+            legendOpen ? 'ring-1 ring-white/20' : ''
           }`}
         >
           <span aria-hidden="true" className="text-xs">
@@ -45,10 +43,8 @@ export function MapControls() {
           onClick={toggleCheckpointTable}
           aria-expanded={checkpointTableOpen}
           aria-label="Toggle checkpoint details"
-          className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold backdrop-blur-2xl transition-all shadow-md ${
-            checkpointTableOpen
-              ? 'border-neutral-900 bg-neutral-900 text-white shadow-black/20 dark:border-white dark:bg-white dark:text-neutral-950'
-              : 'border-black/10 bg-white/70 text-neutral-700 hover:bg-white/90 hover:text-black dark:border-white/15 dark:bg-black/65 dark:text-neutral-300 dark:hover:bg-black/85 dark:hover:text-white'
+          className={`glass-pill flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-all hover:bg-black/75 ${
+            checkpointTableOpen ? 'ring-1 ring-white/20' : ''
           }`}
         >
           <span aria-hidden="true" className="text-xs">
@@ -61,22 +57,19 @@ export function MapControls() {
       {/* Legend & layers card: positioned to the left of the zoom buttons (right-16) */}
       {legendOpen && (
         <div className="glass-panel absolute right-16 top-14 z-20 w-64 text-xs overflow-hidden max-lg:top-[168px] max-lg:right-4 max-lg:w-auto max-lg:max-w-[15rem]">
-          <div className="glass-header flex items-center justify-between px-3.5 py-2.5 font-semibold text-neutral-900 dark:text-white">
+          <div className="glass-header flex items-center justify-between px-3.5 py-2.5 font-semibold text-white">
             <span>Legend & layers</span>
             <button
               type="button"
               onClick={toggleLegend}
-              className="text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 text-xs px-1"
+              className="px-1 text-xs text-neutral-400 transition-colors hover:text-white"
               aria-label="Close legend"
             >
               ✕
             </button>
           </div>
           <div className="space-y-3 px-3.5 py-3">
-            <ul
-              className="grid grid-cols-2 gap-1 text-neutral-700 dark:text-neutral-300"
-              aria-label="Risk levels"
-            >
+            <ul className="grid grid-cols-2 gap-1 text-neutral-200" aria-label="Risk levels">
               {[...LEVEL_ORDER, 'UNKNOWN' as const].map((lvl) => (
                 <li key={lvl} className="flex items-center gap-1.5">
                   <span
@@ -89,18 +82,13 @@ export function MapControls() {
               ))}
             </ul>
             <div>
-              <div className="mb-1 text-neutral-500 dark:text-neutral-400">
-                Heatmap risk score 0 to 4
-              </div>
+              <div className="mb-1 text-neutral-300">Heatmap risk score 0 to 4</div>
               <div
-                className="h-2 rounded-full ring-1 ring-black/10 dark:ring-white/15"
+                className="h-2 rounded-full ring-1 ring-white/15"
                 style={{ background: gradient }}
               />
             </div>
-            <ul
-              className="flex justify-between text-neutral-700 dark:text-neutral-300"
-              aria-label="Route colours"
-            >
+            <ul className="flex justify-between text-neutral-200" aria-label="Route colours">
               {(Object.keys(ROUTE_COLORS) as (keyof typeof ROUTE_COLORS)[]).map((id) => (
                 <li key={id} className="flex items-center gap-1 whitespace-nowrap">
                   <span
@@ -112,14 +100,14 @@ export function MapControls() {
                 </li>
               ))}
             </ul>
-            <fieldset className="space-y-1.5 border-t border-black/10 pt-2 dark:border-white/10">
+            <fieldset className="space-y-1.5 border-t border-black/20 pt-2 dark:border-white/10">
               <legend className="sr-only">Layers</legend>
               <Toggle
                 label="Weather heatmap"
                 checked={heatmapVisible}
                 onChange={(v) => setLayer({ heatmapVisible: v })}
               />
-              <label className="flex items-center gap-2 pl-5 text-neutral-600 dark:text-neutral-400">
+              <label className="flex items-center gap-2 pl-5 text-neutral-300">
                 Opacity
                 <input
                   type="range"
@@ -129,7 +117,7 @@ export function MapControls() {
                   value={heatmapOpacity}
                   disabled={!heatmapVisible}
                   onChange={(e) => setLayer({ heatmapOpacity: Number(e.target.value) })}
-                  className="w-full accent-black dark:accent-white"
+                  className="w-full accent-white"
                   aria-label="Heatmap opacity"
                 />
               </label>
@@ -161,10 +149,10 @@ function Toggle({
   onChange: (v: boolean) => void;
 }) {
   return (
-    <label className="flex min-h-6 cursor-pointer items-center gap-2 py-0.5 text-neutral-700 transition-colors hover:text-black dark:text-neutral-300 dark:hover:text-white">
+    <label className="flex min-h-6 cursor-pointer items-center gap-2 py-0.5 text-neutral-200 transition-colors hover:text-white">
       <input
         type="checkbox"
-        className="h-4 w-4 rounded border-black/20 bg-black/5 text-black accent-black focus:ring-0 dark:border-white/20 dark:bg-white/10 dark:text-white dark:accent-white"
+        className="h-4 w-4 rounded border-white/20 bg-neutral-900 text-white accent-white [color-scheme:dark] focus:ring-0"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
       />

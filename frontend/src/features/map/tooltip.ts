@@ -24,16 +24,16 @@ export function checkpointTooltip(cp: Checkpoint, routeId: string): string {
   const body = rows
     .map(
       ([name, value, level]) =>
-        `<tr><td style="color:#64748b;padding-right:8px">${name}</td><td style="text-align:right;padding-right:8px">${esc(value)}</td><td>${level ? chip(level) : ''}</td></tr>`,
+        `<tr><td style="color:#94a3b8;padding-right:8px">${name}</td><td style="text-align:right;padding-right:8px">${esc(value)}</td><td>${level ? chip(level) : ''}</td></tr>`,
     )
     .join('');
   return `<div style="font:12px/1.4 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:220px">
       <div style="font-weight:600;margin-bottom:2px">Route ${esc(routeId)} · mile ${cp.mile.toFixed(0)}</div>
-      <div style="color:#475569">ETA ${esc(formatTime(cp.eta))} · forecast for ${esc(formatTime(cp.forecast_hour))}</div>
+      <div style="color:#cbd5e1">ETA ${esc(formatTime(cp.eta))} · forecast for ${esc(formatTime(cp.forecast_hour))}</div>
       <table style="margin:6px 0">${body}</table>
       <div style="font-weight:600">Overall: ${chip(cp.levels.overall)}</div>
-      ${cp.load_adjusted ? '<div style="margin-top:2px;color:#7c2d12">Load rule applied: heavier load raised the wind level</div>' : ''}
-      ${cp.low_confidence ? '<div style="margin-top:2px;color:#475569">Over 72 h out: low-confidence forecast</div>' : ''}</div>`.replace(
+      ${cp.load_adjusted ? '<div style="margin-top:2px;color:#fdba74">Load rule applied: heavier load raised the wind level</div>' : ''}
+      ${cp.low_confidence ? '<div style="margin-top:2px;color:#cbd5e1">Over 72 h out: low-confidence forecast</div>' : ''}</div>`.replace(
     /\n\s*/g,
     '',
   );

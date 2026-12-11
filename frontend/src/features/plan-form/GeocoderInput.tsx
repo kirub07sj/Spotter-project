@@ -76,10 +76,7 @@ export function GeocoderInput({ label, value, onChange, error, autoFocus, placeh
   const listId = `${id}-list`;
   return (
     <div className="relative">
-      <label
-        htmlFor={id}
-        className="mb-1 block text-xs font-medium text-neutral-600 dark:text-neutral-300"
-      >
+      <label htmlFor={id} className="mb-1 block text-xs font-medium text-neutral-300">
         {label}
       </label>
       <div className="relative">
@@ -95,7 +92,7 @@ export function GeocoderInput({ label, value, onChange, error, autoFocus, placeh
           autoComplete="off"
           autoFocus={autoFocus}
           placeholder={placeholder}
-          className={`w-full rounded-xl border bg-white px-3 py-2 pr-8 text-sm text-neutral-900 placeholder-neutral-400 shadow-sm focus:border-black focus:outline-none focus:ring-1 focus:ring-black dark:border-white/10 dark:bg-white/[0.06] dark:text-white dark:placeholder-neutral-400 dark:focus:border-white/40 dark:focus:bg-white/[0.1] dark:focus:ring-white/20 ${error ? 'border-rose-500/80 ring-1 ring-rose-500/50' : 'border-neutral-300 dark:border-white/10'}`}
+          className={`w-full rounded-xl border bg-black/20 px-3 py-2 pr-8 text-sm text-white placeholder-neutral-400 shadow-sm focus:border-white/40 focus:bg-black/30 focus:outline-none focus:ring-1 focus:ring-white/20 ${error ? 'border-rose-500/80 ring-1 ring-rose-500/50' : 'border-white/10'}`}
           value={text}
           onChange={(e) => {
             setText(e.target.value);
@@ -136,7 +133,7 @@ export function GeocoderInput({ label, value, onChange, error, autoFocus, placeh
               id={`${id}-opt-${i}`}
               role="option"
               aria-selected={i === active}
-              className={`cursor-pointer px-3 py-2 transition-colors ${i === active ? 'bg-black/10 font-semibold text-black dark:bg-white/20 dark:text-white' : 'text-neutral-700 hover:bg-black/5 hover:text-black dark:text-neutral-300 dark:hover:bg-white/[0.08] dark:hover:text-white'}`}
+              className={`cursor-pointer px-3 py-2 transition-colors ${i === active ? 'bg-white/20 font-semibold text-white' : 'text-neutral-300 hover:bg-white/[0.08] hover:text-white'}`}
               onMouseDown={(e) => {
                 e.preventDefault();
                 choose(place);
@@ -147,14 +144,14 @@ export function GeocoderInput({ label, value, onChange, error, autoFocus, placeh
             </li>
           ))}
           {!isFetching && results.length === 0 && (
-            <li className="px-3 py-2 text-neutral-500 dark:text-neutral-400">
+            <li className="px-3 py-2 text-neutral-400">
               {isError ? 'Search failed. Keep typing to retry.' : 'No matches'}
             </li>
           )}
         </ul>
       )}
       {error && (
-        <p id={`${id}-err`} className="mt-1 text-xs text-rose-600 dark:text-rose-400">
+        <p id={`${id}-err`} className="mt-1 text-xs text-rose-400">
           {error}
         </p>
       )}

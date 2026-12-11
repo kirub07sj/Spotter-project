@@ -46,7 +46,7 @@ export function BottomSheet({ snap, onSnap, label, children }: Props) {
   return (
     <section
       aria-label={label}
-      className="absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-3xl border-t border-black/10 bg-white/70 text-neutral-900 shadow-[0_-8px_32px_rgba(0,0,0,.12)] backdrop-blur-3xl motion-safe:transition-[height] motion-safe:duration-200 dark:border-white/15 dark:bg-black/65 dark:text-neutral-100 dark:shadow-[0_-8px_32px_rgba(0,0,0,.8)]"
+      className="absolute inset-x-0 bottom-0 z-20 flex flex-col rounded-t-3xl border-t border-black/15 bg-black/[0.58] text-white shadow-[0_-8px_32px_rgba(0,0,0,.4)] [backdrop-filter:blur(32px)] motion-safe:transition-[height] motion-safe:duration-200 dark:border-white/15"
       style={{ height, transitionProperty: drag === null ? undefined : 'none' }}
     >
       <button
@@ -63,7 +63,7 @@ export function BottomSheet({ snap, onSnap, label, children }: Props) {
           }
         }}
       >
-        <span className="h-1.5 w-12 rounded-full bg-black/20 dark:bg-white/20" aria-hidden="true" />
+        <span className="h-1.5 w-12 rounded-full bg-white/25" aria-hidden="true" />
       </button>
       <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">{children}</div>
     </section>

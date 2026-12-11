@@ -76,8 +76,6 @@ describe('ForecastSlider', () => {
   it('draws one ETA tick per checkpoint inside the 48 h window', () => {
     const route = planOk.routes[0];
     const { container } = render(<ForecastSlider departure={departure} route={route} />);
-    expect(container.querySelectorAll('span.bg-slate-900.w-px').length).toBe(
-      route?.checkpoints.length,
-    );
+    expect(container.querySelectorAll('span.w-px').length).toBe(route?.checkpoints.length);
   });
 });

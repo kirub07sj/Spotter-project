@@ -61,7 +61,7 @@ export function ForecastSlider({ departure, route }: Props) {
           disabled={disabled || reducedMotion}
           title={reducedMotion ? 'Playback disabled by your reduced-motion preference' : undefined}
           aria-label={playing ? 'Pause forecast playback' : 'Play forecast'}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black text-white shadow-md hover:bg-neutral-800 disabled:bg-neutral-300 disabled:text-neutral-500 dark:bg-white dark:text-black dark:hover:bg-neutral-200 dark:disabled:bg-neutral-800 dark:disabled:text-neutral-500 transition-colors"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-black shadow-md transition-colors hover:bg-neutral-200 disabled:bg-black/50 disabled:text-neutral-500"
         >
           <span aria-hidden="true">{playing ? '❚❚' : '▶'}</span>
         </button>
@@ -86,14 +86,14 @@ export function ForecastSlider({ departure, route }: Props) {
             {etaTicks.map((h, i) => (
               <span
                 key={i}
-                className="absolute top-0 h-1.5 w-px bg-slate-900 dark:bg-white/80"
+                className="absolute top-0 h-1.5 w-px bg-white/80"
                 style={{ left: `${(h / MAX_HOUR) * 100}%` }}
               />
             ))}
             {HOUR_TICKS.map((h) => (
               <span
                 key={h}
-                className="absolute top-1.5 -translate-x-1/2 text-[10px] leading-none text-neutral-500 dark:text-neutral-400"
+                className="absolute top-1.5 -translate-x-1/2 text-[10px] leading-none text-neutral-400"
                 style={{ left: `${(h / MAX_HOUR) * 100}%` }}
               >
                 {h}
@@ -102,10 +102,8 @@ export function ForecastSlider({ departure, route }: Props) {
           </div>
         </div>
         <div className="w-40 shrink-0 text-right max-sm:order-first max-sm:flex max-sm:w-full max-sm:items-baseline max-sm:justify-between max-sm:text-left">
-          <div className="text-sm font-semibold text-neutral-900 dark:text-white">
-            {formatOffset(hour, departure)}
-          </div>
-          <div className="text-[11px] text-neutral-500 dark:text-neutral-400" aria-live="polite">
+          <div className="text-sm font-semibold text-white">{formatOffset(hour, departure)}</div>
+          <div className="text-[11px] text-neutral-300" aria-live="polite">
             {loading ? (
               'Loading forecast…'
             ) : status === 'error' ? (
@@ -114,7 +112,7 @@ export function ForecastSlider({ departure, route }: Props) {
                 {retry && (
                   <button
                     type="button"
-                    className="pointer-events-auto font-semibold text-neutral-900 underline hover:text-black dark:text-white dark:hover:text-neutral-200"
+                    className="pointer-events-auto font-semibold text-white underline hover:text-neutral-200"
                     onClick={retry}
                   >
                     Retry

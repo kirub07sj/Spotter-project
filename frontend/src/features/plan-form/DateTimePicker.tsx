@@ -121,10 +121,10 @@ export function DateTimePicker({ value, onChange, error, disabled }: Props) {
           disabled={disabled}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'trip-error' : undefined}
-          className={`w-full rounded-xl border px-3 py-2 pr-9 text-xs font-medium text-neutral-900 transition-all shadow-sm backdrop-blur-2xl [color-scheme:light] focus:outline-none dark:text-white dark:[color-scheme:dark] ${
+          className={`w-full rounded-xl border px-3 py-2 pr-9 text-xs font-medium text-white shadow-sm backdrop-blur-2xl transition-all [color-scheme:dark] focus:outline-none ${
             error
-              ? 'border-rose-400 bg-rose-50/50 focus:border-rose-500 focus:ring-1 focus:ring-rose-500 dark:border-rose-500/40 dark:bg-rose-950/20'
-              : 'border-black/10 bg-white/50 hover:bg-white/70 focus:border-black focus:ring-1 focus:ring-black dark:border-white/15 dark:bg-white/[0.05] dark:hover:bg-white/[0.08] dark:focus:border-white/40 dark:focus:bg-white/[0.1] dark:focus:ring-white/20'
+              ? 'border-rose-500/40 bg-rose-950/30 focus:border-rose-500 focus:ring-1 focus:ring-rose-500'
+              : 'border-white/10 bg-black/65 hover:bg-black/75 focus:border-white/40 focus:bg-black/80 focus:ring-1 focus:ring-white/20'
           }`}
         />
         <button
@@ -134,7 +134,7 @@ export function DateTimePicker({ value, onChange, error, disabled }: Props) {
           aria-expanded={open}
           aria-haspopup="dialog"
           aria-label="Open date and time picker"
-          className="absolute right-2 flex h-6 w-6 items-center justify-center rounded-lg text-neutral-500 hover:bg-black/5 hover:text-black dark:text-neutral-400 dark:hover:bg-white/10 dark:hover:text-white transition-colors"
+          className="absolute right-2 flex h-6 w-6 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
         >
           <svg
             className="h-3.5 w-3.5 shrink-0"
@@ -164,16 +164,14 @@ export function DateTimePicker({ value, onChange, error, disabled }: Props) {
           className="glass-panel absolute left-0 top-full z-50 mt-2 w-72 p-3 text-xs shadow-2xl animate-in fade-in zoom-in-95 duration-150"
         >
           {/* Calendar Header */}
-          <div className="flex items-center justify-between pb-2 border-b border-black/5 dark:border-white/10">
-            <span className="font-semibold text-neutral-900 dark:text-white capitalize">
-              {monthName}
-            </span>
+          <div className="flex items-center justify-between border-b border-white/10 pb-2">
+            <span className="font-semibold capitalize text-white">{monthName}</span>
             <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => setMonthOffset((o) => o - 1)}
                 aria-label="Previous month"
-                className="flex h-6 w-6 items-center justify-center rounded-md hover:bg-black/10 dark:hover:bg-white/10 text-neutral-600 dark:text-neutral-300"
+                className="flex h-6 w-6 items-center justify-center rounded-md text-neutral-300 hover:bg-white/10"
               >
                 ‹
               </button>
@@ -181,7 +179,7 @@ export function DateTimePicker({ value, onChange, error, disabled }: Props) {
                 type="button"
                 onClick={() => setMonthOffset((o) => o + 1)}
                 aria-label="Next month"
-                className="flex h-6 w-6 items-center justify-center rounded-md hover:bg-black/10 dark:hover:bg-white/10 text-neutral-600 dark:text-neutral-300"
+                className="flex h-6 w-6 items-center justify-center rounded-md text-neutral-300 hover:bg-white/10"
               >
                 ›
               </button>
@@ -189,7 +187,7 @@ export function DateTimePicker({ value, onChange, error, disabled }: Props) {
           </div>
 
           {/* Days of week */}
-          <div className="grid grid-cols-7 pt-2 text-center text-[10px] font-semibold text-neutral-400 dark:text-neutral-500">
+          <div className="grid grid-cols-7 pt-2 text-center text-[10px] font-semibold text-neutral-400">
             {DAYS_SHORT.map((d) => (
               <span key={d} className="py-1">
                 {d}
@@ -221,10 +219,10 @@ export function DateTimePicker({ value, onChange, error, disabled }: Props) {
                   onClick={() => handleSelectDay(day)}
                   className={`flex h-7 w-7 items-center justify-center rounded-lg text-xs font-medium transition-colors ${
                     isDisabled
-                      ? 'cursor-not-allowed opacity-25 text-neutral-400'
+                      ? 'cursor-not-allowed text-neutral-500 opacity-30'
                       : isSelected
-                        ? 'bg-neutral-900 text-white font-bold shadow-sm dark:bg-white dark:text-neutral-950'
-                        : 'text-neutral-800 hover:bg-black/10 dark:text-neutral-200 dark:hover:bg-white/15'
+                        ? 'bg-white font-bold text-neutral-950 shadow-sm'
+                        : 'text-neutral-200 hover:bg-white/15'
                   }`}
                 >
                   {day}
@@ -234,8 +232,8 @@ export function DateTimePicker({ value, onChange, error, disabled }: Props) {
           </div>
 
           {/* Time Picker with past hours limiter */}
-          <div className="mt-3 border-t border-black/5 pt-2.5 dark:border-white/10">
-            <div className="flex items-center justify-between text-[11px] font-medium text-neutral-600 dark:text-neutral-400">
+          <div className="mt-3 border-t border-white/10 pt-2.5">
+            <div className="flex items-center justify-between text-[11px] font-medium text-neutral-300">
               <span>Time (local)</span>
               <div className="flex items-center gap-1 font-mono">
                 {/* Hour selection */}
@@ -243,7 +241,7 @@ export function DateTimePicker({ value, onChange, error, disabled }: Props) {
                   value={selHours}
                   onChange={(e) => handleTimeChange(Number(e.target.value), selMinutes)}
                   aria-label="Hour"
-                  className="rounded border border-black/10 bg-white/60 px-1 py-0.5 text-xs text-neutral-900 dark:border-white/15 dark:bg-black/60 dark:text-white"
+                  className="rounded border border-white/15 bg-black/60 px-1 py-0.5 text-xs text-white [color-scheme:dark]"
                 >
                   {Array.from({ length: 24 }).map((_, h) => {
                     const isToday =
@@ -265,7 +263,7 @@ export function DateTimePicker({ value, onChange, error, disabled }: Props) {
                   value={selMinutes}
                   onChange={(e) => handleTimeChange(selHours, Number(e.target.value))}
                   aria-label="Minute"
-                  className="rounded border border-black/10 bg-white/60 px-1 py-0.5 text-xs text-neutral-900 dark:border-white/15 dark:bg-black/60 dark:text-white"
+                  className="rounded border border-white/15 bg-black/60 px-1 py-0.5 text-xs text-white [color-scheme:dark]"
                 >
                   {[0, 15, 30, 45].map((m) => (
                     <option key={m} value={m}>
@@ -278,32 +276,32 @@ export function DateTimePicker({ value, onChange, error, disabled }: Props) {
           </div>
 
           {/* Quick Presets Bar */}
-          <div className="mt-3 flex flex-wrap gap-1 border-t border-black/5 pt-2 dark:border-white/10">
+          <div className="mt-3 flex flex-wrap gap-1 border-t border-white/10 pt-2">
             <button
               type="button"
               onClick={() => setPreset(0)}
-              className="rounded-md border border-black/10 bg-white/40 px-2 py-1 text-[10px] font-medium text-neutral-700 hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-neutral-300 dark:hover:bg-white/15"
+              className="rounded-md border border-white/10 bg-white/10 px-2 py-1 text-[10px] font-medium text-neutral-200 hover:bg-white/20"
             >
               Now
             </button>
             <button
               type="button"
               onClick={() => setPreset(1)}
-              className="rounded-md border border-black/10 bg-white/40 px-2 py-1 text-[10px] font-medium text-neutral-700 hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-neutral-300 dark:hover:bg-white/15"
+              className="rounded-md border border-white/10 bg-white/10 px-2 py-1 text-[10px] font-medium text-neutral-200 hover:bg-white/20"
             >
               +1 hr
             </button>
             <button
               type="button"
               onClick={() => setPreset(3)}
-              className="rounded-md border border-black/10 bg-white/40 px-2 py-1 text-[10px] font-medium text-neutral-700 hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-neutral-300 dark:hover:bg-white/15"
+              className="rounded-md border border-white/10 bg-white/10 px-2 py-1 text-[10px] font-medium text-neutral-200 hover:bg-white/20"
             >
               +3 hrs
             </button>
             <button
               type="button"
               onClick={() => setPreset(24)}
-              className="rounded-md border border-black/10 bg-white/40 px-2 py-1 text-[10px] font-medium text-neutral-700 hover:bg-black/10 dark:border-white/10 dark:bg-white/5 dark:text-neutral-300 dark:hover:bg-white/15"
+              className="rounded-md border border-white/10 bg-white/10 px-2 py-1 text-[10px] font-medium text-neutral-200 hover:bg-white/20"
             >
               Tomorrow
             </button>

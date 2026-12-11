@@ -29,15 +29,15 @@ export function CheckpointPanel({ plan, selectedId }: Props) {
       <header className="glass-header flex items-center justify-between px-4 py-2.5">
         <div className="flex items-center gap-2.5">
           <span
-            className="h-2.5 w-2.5 rounded-full ring-2 ring-white/50 dark:ring-black/50"
+            className="h-2.5 w-2.5 rounded-full ring-2 ring-white/30"
             style={{ background: routeColor }}
             aria-hidden="true"
           />
           <div>
-            <h3 className="text-xs font-bold tracking-tight text-neutral-900 dark:text-white">
+            <h3 className="text-xs font-bold tracking-tight text-white">
               Checkpoints · Route {route.id}
             </h3>
-            <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+            <p className="text-[11px] text-neutral-300">
               {route.checkpoints.length} stops · every {plan.assumptions.sample_interval_mi} mi
             </p>
           </div>
@@ -45,7 +45,7 @@ export function CheckpointPanel({ plan, selectedId }: Props) {
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="ml-4 flex h-6 w-6 items-center justify-center rounded-full text-neutral-400 hover:bg-black/5 hover:text-neutral-900 dark:hover:bg-white/10 dark:hover:text-white transition-colors"
+          className="ml-4 flex h-6 w-6 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-white/10 hover:text-white"
           aria-label="Close checkpoints panel"
           title="Close panel"
         >
